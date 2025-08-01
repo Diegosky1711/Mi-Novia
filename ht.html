@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Novia: ¡Feliz Día!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f5;
+            transition: background-color 1s ease;
+        }
+        
+        .title-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .heart-beat {
+            animation: heartBeat 1.5s infinite;
+        }
+        
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .photo-frame {
+            transition: all 0.3s ease;
+        }
+        
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+        }
+        
+        .message-box {
+            background: linear-gradient(135deg, #f9d5e5 0%, #fce4ec 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #likeButton:active {
+            transform: scale(0.95);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header Section -->
+    <header class="bg-pink-600 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="title-font text-4xl md:text-6xl mb-2">Feliz Día de la Novia</h1>
+            <p class="text-pink-100">Para la persona más especial de mi vida ♥</p>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <!-- Heart Counter -->
+        <div id="heartCounter" class="bg-white rounded-xl shadow-lg p-6 mb-8 text-center">
+            <h2 class="title-font text-2xl mb-4">Nuestro Contador de Amor</h2>
+            <div class="text-5xl heart-beat text-pink-600 mb-4">♥</div>
+            <p class="text-gray-600 mb-4">Cada día que pasa, mi amor por ti crece</p>
+            <button id="likeButton" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-full transition-all duration-300">
+                Me Gustas Mucho
+            </button>
+            <div id="counterDisplay" class="mt-4 text-pink-700 font-bold text-lg">0 corazones enviados</div>
+        </div>
+        
+        <!-- Special Message -->
+        <div class="message-box rounded-xl p-6 mb-8 relative overflow-hidden">
+            <span class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-400 to-red-400"></span>
+            <h2 class="title-font text-2xl mb-4 text-pink-800">Para Ti, Mi Amor</h2>
+            <p class="mb-4">En este día tan especial, quiero recordarte lo importante que eres para mí. Cada momento a tu lado es un regalo que atesoro con todo mi corazón.</p>
+            <p class="mb-4">Eres mi confidente, mi risa, mi paz y mi mayor alegría. Gracias por ser exactamente como eres.</p>
+            <p class="font-bold">Con todo mi amor,<br><span id="signature" class="title-font text-xl">Tu Novio</span></p>
+        </div>
+        
+        <!-- Click to Reveal -->
+        <div id="revealSection" class="text-center mb-8">
+            <button id="revealButton" class="bg-pink-100 hover:bg-pink-200 text-pink-800 border-2 border-pink-300 font-bold py-3 px-6 rounded-full transition-all duration-300">
+                Haz click para un mensaje especial
+            </button>
+            <div id="hiddenMessage" class="hidden mt-4 p-6 bg-white rounded-lg shadow-md">
+                <p class="title-font text-xl text-pink-700 mb-2">¡Tú haces que cada día valga la pena!</p>
+                <p class="text-gray-700">Nada me hace más feliz que verte sonreír. Prometo seguir trabajando cada día para merecer ese gesto tan hermoso.</p>
+            </div>
+        </div>
+        
+        <!-- Gallery Section -->
+        <div class="mb-8">
+            <h2 class="title-font text-2xl mb-6 text-center text-pink-800">Nuestros Momentos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="photo-frame rounded-xl overflow-hidden bg-white shadow-md">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9867d22a-5ff8-42cd-bb3b-7e9bad65f83b.png" alt="Pareja abrazada en un parque al atardecer, sonriendo y mirándose a los ojos" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-pink-700">Nuestra Primera Cita</h3>
+                        <p class="text-gray-600 text-sm">El día que todo comenzó...</p>
+                    </div>
+                </div>
+                <div class="photo-frame rounded-xl overflow-hidden bg-white shadow-md">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/37c1c1b6-b1d6-4ab5-81c6-b0cad97a9b7d.png" alt="Pareja tomando café en una terraza con edificios históricos de fondo, riendo juntos" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-pink-700">Tardes Especiales</h3>
+                        <p class="text-gray-600 text-sm">Cuando el tiempo vuela a tu lado</p>
+                    </div>
+                </div>
+                <div class="photo-frame rounded-xl overflow-hidden bg-white shadow-md">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e8c3f27e-93bc-41a1-8007-c8d6b696ba30.png" alt="Pareja caminando de la mano en la playa al atardecer, con las olas rompiendo cerca" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-pink-700">Aventuras Juntos</h3>
+                        <p class="text-gray-600 text-sm">Nuestro próximo destino te espera</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Song Dedication -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="title-font text-2xl mb-4 text-center text-pink-800">Para Ti</h2>
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="flex-shrink-0">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6ba996aa-b466-4e57-88e5-03ebec3883b1.png" alt="Portada de disco musical romántico con fondo rosado y corazones" class="rounded-lg w-32 h-32 md:w-48 md:h-48 object-cover">
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl text-pink-700 mb-2">Canción Dedicada</h3>
+                    <p class="mb-2">Esta canción describe exactamente lo que siento por ti:</p>
+                    <p class="title-font text-lg mb-3">"Eres mi persona favorita"</p>
+                    <button id="playButton" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-full flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                        </svg>
+                        Escuchar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-pink-800 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">Hecho con ♥ para ti</p>
+            <p class="text-pink-200 text-sm">Este día y todos los demás, serán especiales porque estás tú en ellos.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Heart Counter
+        let heartCount = 0;
+        const likeButton = document.getElementById('likeButton');
+        const counterDisplay = document.getElementById('counterDisplay');
+        const heartCounter = document.getElementById('heartCounter');
+        
+        likeButton.addEventListener('click', function() {
+            heartCount++;
+            counterDisplay.textContent = `${heartCount} corazones enviados`;
+            
+            // Create floating heart
+            const heart = document.createElement('div');
+            heart.textContent = '♥';
+            heart.className = 'text-pink-600 text-2xl absolute animate-bounce opacity-0';
+            heart.style.left = `${Math.random() * 80 + 10}%`;
+            heart.style.top = '70%';
+            heart.style.animationDuration = `${Math.random() * 2 + 1}s`;
+            
+            heartCounter.appendChild(heart);
+            
+            // Trigger animation
+            setTimeout(() => {
+                heart.classList.remove('opacity-0');
+                heart.classList.add('opacity-100');
+                heart.style.top = '0%';
+            }, 10);
+            
+            // Remove after animation
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+            
+            // Change background color slightly for effect
+            document.body.style.backgroundColor = `hsl(350, ${80 + heartCount}%, ${95 - heartCount/2}%)`;
+            
+            if (heartCount === 10) {
+                counterDisplay.innerHTML += '<br>¡Eres increíble!';
+            }
+            
+            if (heartCount === 25) {
+                counterDisplay.innerHTML += '<br>No puedo dejar de quererte ♥';
+            }
+        });
+        
+        // Reveal Message
+        const revealButton = document.getElementById('revealButton');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+        
+        revealButton.addEventListener('click', function() {
+            hiddenMessage.classList.toggle('hidden');
+            revealButton.textContent = hiddenMessage.classList.contains('hidden') ? 
+                'Haz click para un mensaje especial' : '¡Qué bonito mensaje!';
+        });
+        
+        // Play Button
+        const playButton = document.getElementById('playButton');
+        
+        playButton.addEventListener('click', function() {
+            alert('🎵 Canción: Perfect de Ed Sheeran 🎵\n\n(Por supuesto, en la página real aquí se reproduciría tu canción favorita)');
+            playButton.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+                Reproduciendo...
+            `;
+            setTimeout(() => {
+                playButton.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                    </svg>
+                    Escuchar de nuevo
+                `;
+            }, 3000);
+        });
+        
+        // Signature color change
+        const signature = document.getElementById('signature');
+        
+        setInterval(() => {
+            const hue = Math.floor(Math.random() * 30 + 330); // Pink to red range
+            signature.style.color = `hsl(${hue}, 70%, 60%)`;
+        }, 1000);
+    </script>
+</body>
+</html>
+
